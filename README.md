@@ -13,73 +13,17 @@ work. Bring your own music.
 
 ![A summer evening in the café](docs/screenshot.png)
 
+This is the Asciiverse edition: `PATCHES.md` lists what it changes. The café,
+the cats and every word are Natalie Lam's, from
+https://github.com/natalielpx/coffee-and-toe-beans
+
 ## Play
 
-Download the game for your computer from the
-**[latest release](https://github.com/natalielpx/coffee-and-toe-beans/releases/latest)**.
-There's nothing to install: it's one small program.
+    av install coffee-and-toe-beans
+    av play coffee-and-toe-beans
 
-| Your computer | Download |
-|---|---|
-| Mac with Apple silicon (M1, M2, M3, M4…) | `coffee-and-toe-beans-macos-apple-silicon.zip` |
-| Mac with an Intel processor | `coffee-and-toe-beans-macos-intel.zip` |
-| Linux, or Windows with WSL (most PCs) | `coffee-and-toe-beans-linux-x86_64.zip` |
-| Linux on ARM (Raspberry Pi 4/5 with 64-bit OS, ARM laptops) | `coffee-and-toe-beans-linux-arm64.zip` |
-
-Not sure which Mac you have? Apple menu → **About This Mac**: "Chip Apple
-M…" means Apple silicon; "Processor … Intel" means Intel. On Linux or WSL,
-type `uname -m`: `x86_64` or `aarch64` (that's arm64).
-
-### On a Mac
-
-1. Download the zip for your Mac and double-click it in your Downloads
-   folder. You get a folder called `coffee-and-toe-beans-macos-…`.
-2. Open **Terminal** (in Applications → Utilities) and make the window
-   big enough (see [Window size](#window-size)).
-3. Type `cd ~/Downloads/coffee-and-toe-beans-macos-` and press **Tab** to
-   finish the name, then **Return**. Then type `./coffee-and-toe-beans` and
-   press **Return**.
-4. **The first time**, macOS says it can't check the app for malicious
-   software, because the game isn't from the App Store. Click **Done**, then:
-   - open the Apple menu → **System Settings** → **Privacy & Security**,
-   - scroll down to *"coffee-and-toe-beans" was blocked…* and click
-     **Open Anyway**, then enter your password,
-   - go back to Terminal, run `./coffee-and-toe-beans` again and click
-     **Open Anyway** once more.
-
-   macOS remembers this: from then on the café opens straight away.
-
-   (If you're comfortable in Terminal, `xattr -d com.apple.quarantine
-   coffee-and-toe-beans` in the game's folder does the same.)
-
-To open the café from any folder later, move it somewhere on your path:
-`sudo mv coffee-and-toe-beans /usr/local/bin/` (then just type
-`coffee-and-toe-beans`).
-
-### On Linux
-
-```sh
-unzip coffee-and-toe-beans-linux-x86_64.zip      # or ...-linux-arm64.zip
-cd coffee-and-toe-beans-linux-x86_64
-./coffee-and-toe-beans
-```
-
-### On Windows (with WSL)
-
-The café runs in WSL, the Linux that comes with Windows, inside
-**Windows Terminal**. If you don't have WSL yet, open PowerShell and type
-`wsl --install`, then restart. Then open **Ubuntu** from the Start menu and
-type:
-
-```sh
-sudo apt install unzip
-curl -LO https://github.com/natalielpx/coffee-and-toe-beans/releases/latest/download/coffee-and-toe-beans-linux-x86_64.zip
-unzip coffee-and-toe-beans-linux-x86_64.zip
-cd coffee-and-toe-beans-linux-x86_64
-./coffee-and-toe-beans
-```
-
-(On an ARM Windows laptop, use `linux-arm64` instead of `linux-x86_64`.)
+It runs on Linux, macOS and Windows, in Windows Terminal without WSL. It is
+one small program: a release archive from this repository works on its own too.
 
 ## Window size
 
@@ -139,8 +83,11 @@ you've spent here. It saves every minute and when you leave.
 
 | | Where the save lives |
 |---|---|
-| macOS | `~/Library/Application Support/coffee-and-toe-beans/save.json` |
-| Linux and WSL | `~/.config/coffee-and-toe-beans/save.json` |
+| Linux and macOS | `~/.local/state/coffee-and-toe-beans/save.json` |
+| Windows | `%LOCALAPPDATA%\coffee-and-toe-beans\save.json` |
+
+With `XDG_STATE_HOME` set, it is in `coffee-and-toe-beans` in there. If you
+played the original before, your save is copied over the first time.
 
 **To start afresh**, run the game once with `--fresh`
 (`./coffee-and-toe-beans --fresh`). Your old save is kept next to the new
@@ -153,7 +100,7 @@ is when you leave.
 You need [Go](https://go.dev/dl/) 1.24 or newer.
 
 ```sh
-git clone https://github.com/natalielpx/coffee-and-toe-beans.git
+git clone https://github.com/theasciiverse/coffee-and-toe-beans.git
 cd coffee-and-toe-beans
 go run ./cmd/coffee-and-toe-beans
 ```
@@ -172,6 +119,9 @@ go run ./cmd/snapshot --screen settings --row 5          # the settings screen (
 
 Runs with `--fast` or `--time` keep a save of their own (`save-test.json`
 next to the real one), so trying things out never changes your real café.
+
+If something goes wrong, `LOG_LEVEL=debug coffee-and-toe-beans 2>cafe.log` keeps
+a log of the visit: keys, orders, cats and settings.
 
 ### Changing the art and words
 
