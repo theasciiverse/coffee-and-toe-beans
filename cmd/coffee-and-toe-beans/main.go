@@ -76,8 +76,14 @@ func run() int {
 	// The café's memory. Test runs (--fast or --time) keep a save of their
 	// own, so trying things out never changes your real café.
 	var notes []string
-	path, perr := savePath(*fast || *at != "")
+	test := *fast || *at != ""
+	path, perr := savePath(test)
 	var data *save.Data
+	if perr == nil && !test {
+		if _, err := save.Adopt(path); err != nil {
+			notes = append(notes, text.Fill(words.SaveFailed, map[string]string{"error": err.Error()}))
+		}
+	}
 	if perr != nil {
 		notes = append(notes, text.Fill(words.SaveFailed, map[string]string{"error": perr.Error()}))
 	} else {

@@ -2,8 +2,8 @@
 // you, the moments you've seen, your last visit, the drinks you order, the
 // time you've spent in the café and (from milestone 5) your settings.
 //
-// The file is plain JSON in the user's config folder
-// (coffee-and-toe-beans/save.json). It is written safely: first to a
+// The file is plain JSON in the user's state folder
+// (coffee-and-toe-beans/save.json, see path.go). It is written safely: first to a
 // temporary file next to it, then renamed over the old one, so a save cut
 // off half-way never replaces a good one. A save that can't be read is
 // moved aside as a backup and the café starts fresh, never crashing.
@@ -129,17 +129,6 @@ func (d *Data) Favourite(min int) string {
 		return ""
 	}
 	return best
-}
-
-// Path is where the save lives: the user's config folder, e.g.
-// ~/Library/Application Support/coffee-and-toe-beans/save.json on a Mac
-// and ~/.config/coffee-and-toe-beans/save.json on Linux.
-func Path() (string, error) {
-	dir, err := os.UserConfigDir()
-	if err != nil {
-		return "", err
-	}
-	return filepath.Join(dir, "coffee-and-toe-beans", "save.json"), nil
 }
 
 // Status says how loading went.
