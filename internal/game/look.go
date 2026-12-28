@@ -12,6 +12,7 @@ import (
 	"coffee-and-toe-beans/internal/cats"
 	"coffee-and-toe-beans/internal/dialogue"
 	"coffee-and-toe-beans/internal/rgb"
+	"coffee-and-toe-beans/internal/session"
 	"coffee-and-toe-beans/internal/text"
 )
 
@@ -421,6 +422,7 @@ func (g *Game) lookKey(k Key) {
 		t, _ := g.lookTarget()
 		a := acts[l.choice]
 		g.cat.world.Act(t.cat, a)
+		session.Info("looked after", "action", a.ID, "bond", t.cat.Bond)
 		pages := make([]string, len(a.Reply))
 		for i, p := range a.Reply {
 			pages[i] = text.Fill(p.Pick(g.rng), map[string]string{"drink": g.drinkWord(), "cat": t.cat.Def.Name})

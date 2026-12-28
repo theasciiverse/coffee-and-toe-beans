@@ -19,6 +19,7 @@ import (
 	"coffee-and-toe-beans/internal/rgb"
 	"coffee-and-toe-beans/internal/save"
 	"coffee-and-toe-beans/internal/scene"
+	"coffee-and-toe-beans/internal/session"
 	"coffee-and-toe-beans/internal/sprites"
 	"coffee-and-toe-beans/internal/text"
 	"coffee-and-toe-beans/internal/timeofday"
@@ -149,6 +150,7 @@ type Game struct {
 
 	w, h  int
 	frame *canvas.Canvas
+	logIn float64 // real seconds until the next snapshot in the session log
 }
 
 // New loads all content and starts at the title card.
@@ -287,6 +289,7 @@ func (g *Game) Resize(w, h int) {
 		h = 0
 	}
 	g.w, g.h = w, h
+	session.Debug("size", "cols", w, "rows", h)
 }
 
 // Tick moves everything forward to the real time now. Call it ~10 times a
@@ -310,6 +313,8 @@ func (g *Game) Tick(realNow time.Time) {
 		Weather:   g.wstate.Params(),
 		SnowCover: g.wstate.SnowCover(),
 	})
+
+	g.logState(dt)
 
 	switch g.phase {
 	case phaseEntering:

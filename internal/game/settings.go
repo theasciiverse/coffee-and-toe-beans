@@ -5,6 +5,7 @@ import (
 
 	"coffee-and-toe-beans/internal/canvas"
 	"coffee-and-toe-beans/internal/save"
+	"coffee-and-toe-beans/internal/session"
 	"coffee-and-toe-beans/internal/text"
 )
 
@@ -129,6 +130,7 @@ func (g *Game) SetSetting(id, value string) {
 		s.TimeOfDay = value
 	}
 	g.set = g.normalize(s)
+	session.Info("setting", "id", id, "value", g.settingValue(id))
 	g.applySettings(id == "color")
 	g.saveSettings()
 }

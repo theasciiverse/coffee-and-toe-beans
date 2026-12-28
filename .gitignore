@@ -2,6 +2,7 @@
 /coffee-and-toe-beans
 /snapshot
 /dist/
+/out/
 *.exe
 
 # Editors and the Mac

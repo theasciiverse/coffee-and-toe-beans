@@ -11,6 +11,7 @@ import (
 	"coffee-and-toe-beans/internal/narrator"
 	"coffee-and-toe-beans/internal/save"
 	"coffee-and-toe-beans/internal/scene"
+	"coffee-and-toe-beans/internal/session"
 )
 
 // Conversations for coming in (in content/dialogue).
@@ -183,6 +184,7 @@ func (g *Game) arrive(now time.Time) {
 	var choices []dialogue.Choice
 	ignore := 0
 	kind := talkNarrator
+	session.Info("arrived", "visit", m.data.Visits, "away", m.away.Round(time.Second), "weather", ctx.Weather, "part", ctx.Part)
 	switch {
 	case m.kept && g.order != nil:
 		if c, ok := g.talk.Get(convCupKept); ok {
@@ -295,6 +297,7 @@ func (g *Game) store() {
 		return
 	}
 	g.mem.saveErr = g.cfg.Store(g.Remember())
+	session.Info("saved", "error", g.mem.saveErr)
 }
 
 // SaveError is the last problem saving, if any (shown after you leave).

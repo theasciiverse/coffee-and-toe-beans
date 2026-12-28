@@ -13,6 +13,7 @@ import (
 	"coffee-and-toe-beans/content"
 	"coffee-and-toe-beans/internal/game"
 	"coffee-and-toe-beans/internal/save"
+	"coffee-and-toe-beans/internal/session"
 	"coffee-and-toe-beans/internal/text"
 	"coffee-and-toe-beans/internal/ui"
 )
@@ -121,6 +122,7 @@ func run() int {
 			mode, _, _ = game.ParseColorMode("truecolor")
 		}
 	}
+	session.Info("start", "version", version, "save", path, "color", mode)
 	var store func(*save.Data) error
 	if path != "" {
 		store = func(d *save.Data) error { return save.Write(path, d) }

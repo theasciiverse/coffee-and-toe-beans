@@ -9,6 +9,7 @@ import (
 
 	"coffee-and-toe-beans/internal/cats"
 	"coffee-and-toe-beans/internal/scene"
+	"coffee-and-toe-beans/internal/session"
 	"coffee-and-toe-beans/internal/sprites"
 )
 
@@ -162,6 +163,7 @@ func (g *Game) startMoment(c *cats.Cat, m *cats.Moment) {
 	g.cat.world.Hold(c, true)
 	g.cat.seen[m.ID] = g.Now()
 	g.cat.lastCat = c.Def.ID
+	session.Info("moment", "id", m.ID, "cat", c.Def.ID)
 	vals := map[string]string{"drink": g.drinkWord(), "cat": c.Def.Name}
 	b := m.Conv.Open(vals, g.rng, g.momentOptions())
 	b.Shuffle(g.rng) // choices in a different order each time
@@ -174,6 +176,7 @@ func (g *Game) endMoment(b *talkBox) {
 	r, _ := b.Done()
 	g.cat.world.Answer(b.catOf, b.moment, r.Choice)
 	g.recordMoment(b, r)
+	session.Info("answered", "id", b.moment.ID, "choice", r.Choice, "ignored", r.Ignored, "bond", b.catOf.Bond)
 }
 
 // catsToDraw is what the scene should show this frame.

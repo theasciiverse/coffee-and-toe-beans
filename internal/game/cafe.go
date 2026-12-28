@@ -8,6 +8,7 @@ import (
 	"coffee-and-toe-beans/internal/cats"
 	"coffee-and-toe-beans/internal/dialogue"
 	"coffee-and-toe-beans/internal/drinks"
+	"coffee-and-toe-beans/internal/session"
 )
 
 // Conversations the café needs (in content/dialogue).
@@ -233,6 +234,7 @@ func (g *Game) serve(d *drinks.Drink) {
 	g.putCup(d, drinks.Order{Drink: d.ID, At: now, Seed: g.rng.Uint64()})
 	g.mem.kept = false
 	g.countOrder(d.ID)
+	session.Info("served", "drink", d.ID)
 
 	// Any offer of a drink is now beside the point, and so is the line
 	// about a drink that has just been replaced.

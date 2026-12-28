@@ -10,6 +10,7 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 
 	"coffee-and-toe-beans/internal/game"
+	"coffee-and-toe-beans/internal/session"
 )
 
 // frameInterval is the time between frames: 10 frames a second is plenty
@@ -37,6 +38,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.g.Resize(msg.Width, msg.Height)
 	case tea.KeyMsg:
+		session.Debug("key", "key", msg.String())
 		m.g.Key(translate(msg))
 		if m.g.Done() {
 			return m, tea.Quit
