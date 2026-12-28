@@ -8,6 +8,8 @@
 # with cgo off one Linux runner cross-builds every target and the Linux
 # binaries are static (named musl, the target av looks for first).
 
+# Runs on a tag, or by hand with one.
+
 name: asciiverse-release
 
 on:
